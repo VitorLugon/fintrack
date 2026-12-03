@@ -40,3 +40,25 @@ The personal-finance MVP is implemented. It uses manual entry and displays value
 
 - [Architecture](fintrack/docs/ARCHITECTURE.md) and [database model](fintrack/docs/DATABASE_MODEL.md)
 - [Financial rules](fintrack/docs/FINANCIAL_RULES.md) and [roadmap](fintrack/docs/ROADMAP.md)
+
+## Portfolio evidence
+
+PORT-02 recorded 36 unit tests passing, a standalone TypeScript pass, ESLint, Prisma generation, and a completed Next.js production build.
+
+The app uses manual entry in Brazilian reais. Bank integration remains outside the current workflow. Public deployment is unverified.
+
+[Read the case study and screenshot inventory](docs/portfolio-case-study.md).
+
+![Monthly finance dashboard with synthetic balances](docs/portfolio-assets/monthly-dashboard.png)
+
+## Portfolio architecture
+
+```mermaid
+flowchart LR
+  UI[React dashboards, forms and filters] --> App[Next.js server queries and actions]
+  App --> Auth[Session and record ownership]
+  Auth --> Rules[Zod and integer-cent financial rules]
+  Rules --> Prisma[Prisma with node-postgres]
+  Prisma --> DB[(PostgreSQL: transactions, budgets and goals)]
+  Tests[Vitest rules, authorization and seed guards] --> Rules
+```
