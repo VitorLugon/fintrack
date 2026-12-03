@@ -10,11 +10,9 @@ import {
   TransactionType,
 } from "../src/generated/prisma/client";
 
-const connectionString = process.env.DATABASE_URL;
+import { requireDemoDatabaseUrl } from "./demo-seed-safety";
 
-if (!connectionString) {
-  throw new Error("DATABASE_URL não foi definida.");
-}
+const connectionString = requireDemoDatabaseUrl(process.env);
 
 const pool = new Pool({ connectionString });
 const adapter = new PrismaPg(pool);
@@ -234,8 +232,8 @@ async function main() {
 }
 
 main()
-  .catch((error: unknown) => {
-    console.error("Erro ao executar a seed:", error);
+  .catch(() => {
+    console.error("Erro ao executar a seed no banco de demonstração.");
     process.exitCode = 1;
   })
   .finally(async () => {

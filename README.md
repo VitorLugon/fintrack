@@ -27,11 +27,10 @@ cp .env.example .env
 # Set DATABASE_URL, DIRECT_URL and AUTH_SECRET for local development.
 npx prisma generate
 npx prisma migrate dev
-npx prisma db seed
 npm run dev
 ```
 
-Use a disposable local PostgreSQL database for the demo seed, then open `http://localhost:3000`. See the [application README](fintrack/README.md) for environment variables, database setup and the development-only demo account.
+Open `http://localhost:3000`. To seed demo records, apply migrations to a disposable PostgreSQL database named `fintrack_demo`. Set `DEMO_DATABASE_URL` to that database for the seed command and run `npx prisma db seed` outside production. See the [application README](fintrack/README.md) for environment variables, database setup and the development-only demo account.
 
 ## Quality and status
 

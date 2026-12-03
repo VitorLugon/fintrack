@@ -206,7 +206,7 @@ Em produção, `AUTH_SECRET` deve ser um valor longo, aleatório e secreto.
    npx prisma migrate dev
    ```
 
-5. Rode a seed:
+5. Opcionalmente, rode a seed em um banco descartável chamado `fintrack_demo`. Aplique as migrations nesse banco e configure `DEMO_DATABASE_URL` para a execução. A seed é bloqueada em produção:
 
    ```bash
    npx prisma db seed
