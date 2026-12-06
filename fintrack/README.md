@@ -7,31 +7,12 @@ O FinTrack permite registrar receitas, despesas, categorias, orçamentos e metas
 financeiras, além de acompanhar a evolução mensal por meio de cards, filtros e
 gráficos.
 
+
 ## Deploy
 
-- Aplicação: [https://fintrack-belugas.vercel.app/]
-- Repositório: este projeto
+O endereço de deploy registrado na branch principal requer autenticação na Vercel.
 
-
-## Prints
-
-Adicione aqui os prints principais do projeto após o deploy ou gravação local:
-
-```md
-![Dashboard do FinTrack](docs/assets/dashboard.png)
-![Tela de transações](docs/assets/transactions.png)
-![Tela de orçamentos](docs/assets/budgets.png)
-```
-
-Sugestão de prints:
-
-- página inicial;
-- login;
-- dashboard mensal;
-- listagem de transações;
-- categorias;
-- orçamentos;
-- metas financeiras.
+`https://fintrack-belugas.vercel.app/`
 
 ## Problema resolvido
 
@@ -225,7 +206,7 @@ Em produção, `AUTH_SECRET` deve ser um valor longo, aleatório e secreto.
    npx prisma migrate dev
    ```
 
-5. Rode a seed:
+5. Opcionalmente, rode a seed em um banco descartável chamado `fintrack_demo`. Aplique as migrations nesse banco e configure `DEMO_DATABASE_URL` para a execução. A seed é bloqueada em produção:
 
    ```bash
    npx prisma db seed
@@ -245,7 +226,7 @@ http://localhost:3000
 
 ## Login de demonstração
 
-A seed cria um usuário demo:
+A seed cria uma conta pública de exemplo para desenvolvimento. Ela recria as transações, os orçamentos e as metas desta conta. Use um banco descartável de demonstração:
 
 ```txt
 E-mail: demo@fintrack.com
@@ -337,7 +318,7 @@ um sistema fullstack real:
 - Relatórios exportáveis.
 - Notificações de orçamento ultrapassado.
 - Mais testes de integração.
-- Deploy com banco PostgreSQL em produção.
+- Confirmar o endereço público do deploy e validar a demonstração.
 - Melhorias de acessibilidade.
 
 ## Documentação complementar
